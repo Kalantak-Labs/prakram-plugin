@@ -1,0 +1,19 @@
+{
+  "name": "prakram",
+  "displayName": "Prakram",
+  "version": "0.1.0",
+  "description": "Draw how software works with Claude: a live canvas of typed nodes, edges and groups, with automatic layout. Diagrams are saved as JSON files in ~/Prakram.",
+  "author": {
+    "name": "Kalantak Labs",
+    "url": "https://github.com/Kalantak-Labs"
+  },
+  "homepage": "https://github.com/Kalantak-Labs/prakram-plugin",
+  "repository": "https://github.com/Kalantak-Labs/prakram-plugin",
+  "keywords": [
+    "diagram",
+    "architecture",
+    "workflow",
+    "canvas",
+    "mcp"
+  ]
+}

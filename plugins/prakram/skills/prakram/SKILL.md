@@ -1,0 +1,65 @@
+---
+name: prakram
+description: Draw how software works on the Prakram canvas — flows, architecture, request paths, data flows, user journeys, system maps — as live, typed diagrams the person can watch and edit. Use when the person asks to draw, diagram, map, sketch, visualise or chart how something works (a feature, a codebase, a service, a login flow, a pipeline), or asks to open, review, tidy or change a Prakram diagram.
+---
+
+# Drawing with Prakram
+
+Prakram is a canvas for how software works. You build diagrams with the `prakram` MCP tools; the person sees each change live in their browser and can edit alongside you. Diagrams are saved as JSON files in `~/Prakram/diagrams/`.
+
+## Workflow
+
+1. **Find or make the diagram.** `list_diagrams` first; reuse one that matches, otherwise `create_diagram` with a clear name ("Checkout flow", "Auth service architecture").
+2. **Show it.** Call `open_canvas` with the `diagramId` early, so the person watches it being drawn. If it cannot open a browser, give them the URL it returns.
+3. **Read before you draw from code.** When the diagram describes a real codebase, read the code first and draw what is actually there: real route paths, service names, table names, queue names. Do not invent components.
+4. **Build the flow in one `apply_operations` call.** Order: `add_nodes` (give each a `ref`), then `connect` (use `"$ref"` for `sourceId`/`targetId`), then `group_items` if there are clear boundaries. One call is one undo step for the person.
+5. **Check it.** `describe_diagram` returns a compact text form: read it back and fix anything wrong. `check_diagram` reports problems such as unconnected nodes.
+6. **Leave layout to Prakram.** Layout is automatic. Do not set positions unless the person asks. After big edits, `run_layout` tidies everything.
+
+Large subjects: draw the main path first (5–15 nodes), then add detail in further `apply_operations` calls rather than one huge call.
+
+## Types
+
+Use the built-in types by key. `list_types` shows them all, including the person's custom types.
+
+| Node type | Use for |
+|---|---|
+| `actor` | A person or role (Visitor, Admin) |
+| `ui_screen` | A page, screen or view |
+| `api_endpoint` | An HTTP/RPC endpoint; title it like `POST /auth/login` |
+| `service` | A service, worker or module with logic |
+| `decision` | A branch in the flow (valid? paid?) |
+| `scheduled_job` | Cron jobs and scheduled tasks |
+| `data_store` | Databases, tables, caches, buckets |
+| `queue_event` | Queues, topics, event buses |
+| `external` | Third-party systems (Stripe, email provider) |
+| `security_control` | Auth checks, rate limits, WAF, secrets handling |
+| `generic` | Anything that fits none of the above |
+
+| Edge type | Use for |
+|---|---|
+| `request` (default) | A call or the main forward step |
+| `response` | A reply going back |
+| `event` | Async: publish, emit, notify |
+| `data` | Reads and writes to a data store |
+| `failure` | Error and fallback paths |
+| `dependency` | "Uses" or "depends on", not a step in the flow |
+
+Mark replies as `response` and error paths as `failure`: the layout draws those going backwards, so the main path reads left to right. If the subject needs a kind of thing that is missing, create it once with `create_node_type` or `create_edge_type` rather than overloading `generic`.
+
+## Writing good diagrams
+
+- **Titles are short nouns** (`Orders DB`, `Payment service`). Put details in the node's `description` or `fields`.
+- **Label edges with the action**, as a verb phrase: `submit credentials`, `insert order`, `publish order.created`.
+- **Group by boundary**: a deployable, a team, a trust zone (`Backend`, `Payment provider`). Groups can nest.
+- **No secrets.** Never put passwords, keys, tokens or connection strings in a diagram, even when they are in the code. Name the secret (`STRIPE_KEY`) instead.
+
+## Working with the person
+
+- Everything you create is marked as made by AI, and each tool call is one undo step for them.
+- `get_selection` returns what they have selected on the canvas. When they say "this" or "these", start there. `select_items` and `focus_items` point them at what you changed.
+- When they edit by hand, read the diagram again (`describe_diagram`) before changing it further.
+
+## When something fails
+
+Errors come back as tool results with a code and a hint (for example `TYPE_NOT_FOUND … Did you mean: data_store?`). Read the hint, fix the input, and retry. `CONFLICT` means the diagram changed underneath you: read it again, then retry. `apply_operations` is atomic, so a failed call changed nothing.

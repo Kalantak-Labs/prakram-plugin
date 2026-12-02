@@ -1,0 +1,14 @@
+{
+  "name": "kalantak",
+  "description": "Claude Code plugins from Kalantak Labs",
+  "owner": { "name": "Kalantak Labs", "url": "https://github.com/Kalantak-Labs" },
+  "plugins": [
+    {
+      "name": "prakram",
+      "source": "./plugins/prakram",
+      "description": "Draw how software works with Claude: a live canvas of typed nodes, edges and groups, with automatic layout. Claude draws flows and architecture as you watch, and you edit them by hand.",
+      "category": "productivity",
+      "tags": ["diagram", "architecture", "workflow", "canvas", "mcp"]
+    }
+  ]
+}
