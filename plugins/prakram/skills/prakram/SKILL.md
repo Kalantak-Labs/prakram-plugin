@@ -78,6 +78,19 @@ Mark replies as `response` and error paths as `failure`: the layout draws those 
 - `get_selection` returns what they have selected on the canvas. When they say "this" or "these", start there. `select_items` and `focus_items` point them at what you changed.
 - When they edit by hand, read the diagram again (`describe_diagram`) before changing it further.
 
+## Views: the same diagram at other levels
+
+A diagram is the detailed **core**: every part and connection. A **view** shows it at another level for a reader: an overview, a user journey, one team's part. Views are saved with the diagram and checked against the core, so they cannot say something the core does not.
+
+1. **Read the core first:** `describe_diagram`. A view is built only from what is there.
+2. **Draft the view** as boxes and lines. The last level's boxes list core node ids as `members`; each line has a plain label, and lines between boxes must be backed by real core connections (`routes` name the core path when it runs through parts the view leaves out). Leave parts out on purpose with `scope.exclude` and a reason; leave a failure off with `dismissed` and a reason.
+3. **Check before saving:** `check_view` returns `valid`, `stale` or `invalid`, with every error (code, message, the box or line it is about). Fix and check again until it is valid.
+4. **Save:** `set_view`. It refuses an invalid view. `update_view` makes small changes (add a box, move a part, relabel a line) without rewriting the whole view.
+5. **Show it:** `show_view`, then `open_boxes` / `close_boxes` to walk the person through it; `get_view_state` says what they are looking at.
+6. **When the core changes:** `list_views` shows each view's status. A `stale` view still holds but may now say something untrue: read what changed and update the text. An `invalid` view is not drawn until fixed: make the smallest `update_view` that fixes it (the `refresh_views` prompt does this).
+
+Only the person can mark a view as reviewed (`review_view` refuses AI). Opening boxes and switching views are per viewer and never change the saved file.
+
 ## When something fails
 
 Errors come back as tool results with a code and a hint (for example `TYPE_NOT_FOUND … Did you mean: data_store?`). Read the hint, fix the input, and retry. `CONFLICT` means the diagram changed underneath you: read it again, then retry. `apply_operations` is atomic, so a failed call changed nothing.

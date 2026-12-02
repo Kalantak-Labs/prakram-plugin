@@ -1,1 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,82122,e=>{"use strict";var s=e.i(3370);self.onmessage=async e=>{let{seq:t,graph:a}=e.data;try{let e=await (0,s.runElk)(a);self.postMessage({seq:t,ok:!0,graph:e})}catch(e){self.postMessage({seq:t,ok:!1,message:e instanceof Error?e.message:String(e)})}},e.s([])}]);
