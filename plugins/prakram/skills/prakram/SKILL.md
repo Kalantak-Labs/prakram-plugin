@@ -12,7 +12,25 @@ Prakram is a canvas for how software works. You build diagrams with the `prakram
 1. **Find or make the diagram.** `list_diagrams` first; reuse one that matches, otherwise `create_diagram` with a clear name ("Checkout flow", "Auth service architecture").
 2. **Show it.** Call `open_canvas` with the `diagramId` early, so the person watches it being drawn. If it cannot open a browser, give them the URL it returns.
 3. **Read before you draw from code.** When the diagram describes a real codebase, read the code first and draw what is actually there: real route paths, service names, table names, queue names. Do not invent components.
-4. **Build the flow in one `apply_operations` call.** Order: `add_nodes` (give each a `ref`), then `connect` (use `"$ref"` for `sourceId`/`targetId`), then `group_items` if there are clear boundaries. One call is one undo step for the person.
+4. **Build the flow in one `apply_operations` call.** Order: `add_nodes` (give each a `ref`), then `connect` (use `"$ref"` for `sourceId`/`targetId`), then `group_items` if there are clear boundaries. One call is one undo step for the person. The type field is `typeId` (not `type`), on nodes and edges alike:
+
+   ```json
+   {
+     "diagramId": "…",
+     "operations": [
+       { "op": "add_nodes", "input": { "nodes": [
+         { "ref": "page", "typeId": "ui_screen", "title": "Login page" },
+         { "ref": "api", "typeId": "api_endpoint", "title": "POST /login" }
+       ] } },
+       { "op": "connect", "input": { "edges": [
+         { "sourceId": "$page", "targetId": "$api", "typeId": "request", "label": "submit" },
+         { "sourceId": "$api", "targetId": "$page", "typeId": "failure", "label": "wrong password" }
+       ] } }
+     ]
+   }
+   ```
+
+   An edge without `typeId` is a `request`.
 5. **Check it.** `describe_diagram` returns a compact text form: read it back and fix anything wrong. `check_diagram` reports problems such as unconnected nodes.
 6. **Leave layout to Prakram.** Layout is automatic. Do not set positions unless the person asks. After big edits, `run_layout` tidies everything.
 
