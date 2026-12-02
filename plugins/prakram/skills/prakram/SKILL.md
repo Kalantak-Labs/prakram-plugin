@@ -91,6 +91,11 @@ A diagram is the detailed **core**: every part and connection. A **view** shows 
 
 Only the person can mark a view as reviewed (`review_view` refuses AI). Opening boxes and switching views are per viewer and never change the saved file.
 
+## Files and pictures
+
+- `export_diagram` gives a Prakram file (`.pkrm`), the diagram with its views and custom types; `import_diagram` reads it back (older `.json` exports too).
+- `export_image` takes a PNG or PDF of what the canvas shows: the whole core, or the view on screen with its open boxes (`show_view` and `open_boxes` first to choose). The diagram must be open on the canvas (`open_canvas`). The file is saved in `~/Prakram/exports`, and a PNG comes back as an image: look at it to check your diagram reads well.
+
 ## When something fails
 
 Errors come back as tool results with a code and a hint (for example `TYPE_NOT_FOUND … Did you mean: data_store?`). Read the hint, fix the input, and retry. `CONFLICT` means the diagram changed underneath you: read it again, then retry. `apply_operations` is atomic, so a failed call changed nothing.
