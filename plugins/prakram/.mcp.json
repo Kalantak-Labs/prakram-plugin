@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "prakram": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/server/cli.js", "mcp"]
+      "type": "http",
+      "url": "${PRAKRAM_URL:-https://prakram-production.up.railway.app}/mcp"
     }
   }
 }

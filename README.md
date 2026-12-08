@@ -4,24 +4,36 @@ Draw how software works, with Claude. Prakram is a live canvas of typed nodes, e
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or newer. In Claude Code:
+In Claude Code:
 
 ```
 /plugin marketplace add Kalantak-Labs/prakram-plugin
 /plugin install prakram@kalantak
 ```
 
-Restart Claude Code if it asks. Then try:
+Restart Claude Code if it asks.
+
+## Sign in
+
+The plugin works on your Prakram account, at https://prakram-production.up.railway.app. Sign in once:
+
+1. In Claude Code, run `/mcp`, choose **prakram** and then **Authenticate**.
+2. Your browser opens Prakram. Sign in, or create an account.
+3. Prakram asks whether to let Claude Code use your projects. Choose **Allow**.
+
+Claude Code keeps you signed in and renews the sign-in on its own. Then try:
 
 > Draw the login flow of this app in Prakram.
 
 ## What you get
 
-- **The Prakram canvas** at http://localhost:4317, opened when Claude starts drawing.
+- **The Prakram canvas** in your browser: Claude gives you the link when it starts drawing.
 - **MCP tools** for every canvas action: create diagrams, add and connect nodes, group, lay out, undo, search, export.
 - **A skill** that teaches Claude to draw clear, accurate diagrams from your code.
 
-Diagrams are saved as JSON files in `~/Prakram/diagrams/`. Set `PRAKRAM_DIR` to use another folder. Nothing leaves your machine: the canvas and its API listen on localhost only.
+Projects and diagrams are saved in your Prakram account. Claude sees only your own projects, and only after you allow it.
+
+To use another Prakram server (your own deployment, or `npx prakram` on this computer), set `PRAKRAM_URL` before starting Claude Code, for example `PRAKRAM_URL=http://localhost:4317`.
 
 ## Updates
 
@@ -37,7 +49,7 @@ Or turn on auto-update for the `kalantak` marketplace in `/plugin`.
 /plugin uninstall prakram@kalantak
 ```
 
-Your diagrams stay in `~/Prakram`.
+Your projects stay in your Prakram account.
 
 ---
 
