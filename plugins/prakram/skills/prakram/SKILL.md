@@ -9,7 +9,7 @@ Prakram is a canvas for how software works. You build diagrams with the `prakram
 
 ## Workflow
 
-1. **Find or make the diagram.** `list_diagrams` first; reuse one that matches, otherwise `create_diagram` with a clear name ("Checkout flow", "Auth service architecture").
+1. **Find the project, then the diagram.** Every diagram belongs to a project (the home of one piece of software, with its tech stack, documents, builds and deployments). `list_projects` first and work in the one the person means; `create_project` only for new software (`startedFrom`: `code` or `scratch`). Then `list_diagrams` with its `projectId`; reuse one that matches, otherwise `create_diagram` with the `projectId` and a clear name ("Checkout flow", "Auth service architecture").
 2. **Show it.** Call `open_canvas` with the `diagramId` early, so the person watches it being drawn. If it cannot open a browser, give them the URL it returns.
 3. **Read before you draw from code.** When the diagram describes a real codebase, read the code first and draw what is actually there: real route paths, service names, table names, queue names. Do not invent components.
 4. **Build the flow in one `apply_operations` call.** Order: `add_nodes` (give each a `ref`), then `connect` (use `"$ref"` for `sourceId`/`targetId`), then `group_items` if there are clear boundaries. One call is one undo step for the person. The type field is `typeId` (not `type`), on nodes and edges alike:
