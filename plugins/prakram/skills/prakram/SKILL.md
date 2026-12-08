@@ -82,6 +82,8 @@ Mark replies as `response` and error paths as `failure`: the layout draws those 
 
 A diagram is the detailed **core**: every part and connection. A **view** shows it at another level for a reader: an overview, a user journey, one team's part. Views are saved with the diagram and checked against the core, so they cannot say something the core does not.
 
+**An overview of a diagram that exists is a view, never a new diagram.** When the person asks for a high-level, simplified or summary picture of a diagram (including "this architecture" you just drew), make a view on that same diagram. A second diagram would copy the parts, drift from the original and lose the way back to the detail.
+
 1. **Read the core first:** `describe_diagram`. A view is built only from what is there.
 2. **Draft the view** as boxes and lines. The last level's boxes list core node ids as `members`; each line has a plain label, and lines between boxes must be backed by real core connections (`routes` name the core path when it runs through parts the view leaves out). Leave parts out on purpose with `scope.exclude` and a reason; leave a failure off with `dismissed` and a reason.
 3. **Check before saving:** `check_view` returns `valid`, `stale` or `invalid`, with every error (code, message, the box or line it is about). Fix and check again until it is valid.
