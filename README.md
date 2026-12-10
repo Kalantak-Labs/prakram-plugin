@@ -34,9 +34,15 @@ Claude Code keeps you signed in and renews the sign-in on its own. Then try:
   - `prakram-projects`: projects, briefs, tech stack, documents, builds and deployments, and designing from an idea.
   - `prakram-views`: overviews and journeys of a diagram, checked against its detail.
   - `prakram-flows`: trace ("what calls this?") and step-by-step flows you can play.
-  - `prakram-code`: drawing the core from your code, backing each part with the exact lines, and re-checking after a push.
+  - `prakram-code`: drawing the core from your code, backing each part with the exact lines, and re-checking after a push (Prakram can also check by itself after each push: `get_code_check` reads the result).
   - `prakram-coding`: changing a mapped app's code: what a change touches before you edit, new parts planned on the map first, and the map brought up to date after you push.
 - **A session-start hook**: in a repository with a `.prakram.json` (`{ "project": "<project id>" }`), Claude is told which Prakram project the code belongs to. It reads only that file and uses no network.
+
+## If tools are missing or sign-in fails
+
+- **A tool the skills mention is not there** (for example `get_code_check`): Prakram was updated after Claude Code connected. Update the plugin (below), then in Claude Code run `/mcp`, choose **prakram** and **Reconnect**, or restart Claude Code.
+- **Sign-in expired or refused:** `/mcp` → **prakram** → **Authenticate** again.
+- **A different server:** check `PRAKRAM_URL`; unset it to use https://prakram-production.up.railway.app.
 
 Projects and diagrams are saved in your Prakram account. Claude sees only your own projects, and only after you allow it.
 
