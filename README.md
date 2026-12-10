@@ -28,8 +28,13 @@ Claude Code keeps you signed in and renews the sign-in on its own. Then try:
 ## What you get
 
 - **The Prakram canvas** in your browser: Claude gives you the link when it starts drawing.
-- **MCP tools** for every canvas action: create diagrams, add and connect nodes, group, lay out, undo, search, export.
-- **A skill** that teaches Claude to draw clear, accurate diagrams from your code.
+- **MCP tools** for every capability: projects, documents and tech stack, diagrams, views, flows and trace, builds and deployments, and (on hosted Prakram) reading a linked repository and backing the diagram with code.
+- **Skills** that teach Claude how to use them well:
+  - `prakram`: drawing clear, accurate diagrams, and working alongside you on the canvas.
+  - `prakram-projects`: projects, briefs, tech stack, documents, builds and deployments, and designing from an idea.
+  - `prakram-views`: overviews and journeys of a diagram, checked against its detail.
+  - `prakram-flows`: trace ("what calls this?") and step-by-step flows you can play.
+  - `prakram-code`: drawing the core from your code, backing each part with the exact lines, and re-checking after a push.
 
 Projects and diagrams are saved in your Prakram account. Claude sees only your own projects, and only after you allow it.
 

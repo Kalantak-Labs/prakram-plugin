@@ -1,8 +1,8 @@
 {
   "name": "prakram",
   "displayName": "Prakram",
-  "version": "0.7.0",
-  "description": "Draw how software works with Claude: a live canvas of typed nodes, edges and groups, with automatic layout. Projects are saved to your Prakram account: sign in once, and Claude and the canvas share them.",
+  "version": "0.8.0",
+  "description": "Draw how software works with Claude: a live canvas of typed nodes, edges and groups, with automatic layout. Projects, views, flows and a core backed by your code are saved to your Prakram account: sign in once, and Claude and the canvas share them.",
   "author": {
     "name": "Kalantak Labs",
     "url": "https://github.com/Kalantak-Labs"
