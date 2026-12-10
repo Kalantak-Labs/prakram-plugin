@@ -17,6 +17,7 @@ The idea behind everything: **one detailed core, and everything else derived fro
 | an overview, a simplified or business picture, a user journey, "the big picture" | `prakram-views` |
 | "walk me through…", "what happens when…", "what calls this?", "what reads the Orders DB?" | `prakram-flows` |
 | the core drawn from a real codebase, parts backed by code, a check after a push | `prakram-code` |
+| to change the code of a mapped app (a repository with `.prakram.json`), or plan a change on the map first | `prakram-coding` |
 | to draw or change a diagram | this skill |
 
 ## Workflow

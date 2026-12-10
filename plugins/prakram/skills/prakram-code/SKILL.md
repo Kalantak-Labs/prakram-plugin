@@ -54,6 +54,8 @@ Tell the person the plan **before you read it all**, and stop if they say so.
 
 After the build: the core is the detailed truth. Make an overview view and flows on top of it (`prakram-views`, `prakram-flows`).
 
+**Changing the code afterwards** (writing a feature, fixing a bug in a mapped repository): follow `prakram-coding`. It starts with `get_change_context` (what a change to some paths touches on the map), sketches new parts as `planned: true` when the person wants to see them first, and brings the map up to date after the push.
+
 ## After the person pushes: drift
 
 `check_core {projectId}` looks every anchor the server checked before up again at the branch head. Anchors still in place are re-stamped; ones whose code **moved** (or whose file was renamed) get their lines and path updated; ones whose code **changed** or is **gone** are marked "code changed" (`!` in `describe_diagram`) with why. It never edits parts, connections, views or flows, and records one undo step. It checks only what the core already points at: **new code since is not noticed**.

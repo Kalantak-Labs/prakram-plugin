@@ -1,0 +1,17 @@
+{
+  "description": "Prakram: when a session starts in a repository with a .prakram.json, say which Prakram project its code belongs to. Reads only that file; no network.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

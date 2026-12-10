@@ -35,6 +35,8 @@ Claude Code keeps you signed in and renews the sign-in on its own. Then try:
   - `prakram-views`: overviews and journeys of a diagram, checked against its detail.
   - `prakram-flows`: trace ("what calls this?") and step-by-step flows you can play.
   - `prakram-code`: drawing the core from your code, backing each part with the exact lines, and re-checking after a push.
+  - `prakram-coding`: changing a mapped app's code: what a change touches before you edit, new parts planned on the map first, and the map brought up to date after you push.
+- **A session-start hook**: in a repository with a `.prakram.json` (`{ "project": "<project id>" }`), Claude is told which Prakram project the code belongs to. It reads only that file and uses no network.
 
 Projects and diagrams are saved in your Prakram account. Claude sees only your own projects, and only after you allow it.
 
