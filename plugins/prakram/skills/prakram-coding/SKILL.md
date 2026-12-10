@@ -62,6 +62,7 @@ As you normally would: small steps, run it, test it. Prakram never runs code; te
 
 ## 4. After pushing: bring the map up to date
 
+0. If the person has the push webhook on, Prakram already checked after your push: `get_code_check {projectId}` shows it (wait about a minute, or run `check_core`). Its `newCode` and `plannedMaybe` are notices to act on, not marks.
 1. `check_core {projectId}` checks every anchored part and connection against the branch head: moved code is followed (bookkeeping), changed or removed code is marked `!` with why.
 2. For each item it lists: read the code now (`get_code_for`, `read_code`), then `anchor {replace: true}` the new lines if the part is still true, change the part if it is not, or delete it if its code is gone (ask before deleting many).
 3. **Planned parts you have now built:** `anchor` each one at the code you wrote (where it is defined; a connection where the source makes the call). Anchoring is what turns planned into built. Copy each excerpt exactly from `read_code` or `search_code` at the pushed commit.

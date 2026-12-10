@@ -58,7 +58,7 @@ After the build: the core is the detailed truth. Make an overview view and flows
 
 ## After the person pushes: drift
 
-`check_core {projectId}` looks every anchor the server checked before up again at the branch head. Anchors still in place are re-stamped; ones whose code **moved** (or whose file was renamed) get their lines and path updated; ones whose code **changed** or is **gone** are marked "code changed" (`!` in `describe_diagram`) with why. It never edits parts, connections, views or flows, and records one undo step. It checks only what the core already points at: **new code since is not noticed**.
+`check_core {projectId}` looks every anchor the server checked before up again at the branch head. Anchors still in place are re-stamped; ones whose code **moved** (or whose file was renamed) get their lines and path updated; ones whose code **changed** or is **gone** are marked "code changed" (`!` in `describe_diagram`) with why. It never edits parts, connections, views or flows, and records one undo step. It checks only what the core already points at, and **lists** (never adds) new source files no part points into, and planned parts whose name now appears in changed code. When the person turned on the GitHub webhook, a check also runs by itself after each push (30 s after the last one): read it with `get_code_check {projectId, checkId?}` (state, commit, counts; the newest finished check has everything it found) instead of running `check_core` again.
 
 Then, for each item it lists:
 
